@@ -771,17 +771,6 @@ android_app_import {
 }
 
 android_app_import {
-    name: "QtiTelephony",
-    owner: "xiaomi",
-    apk: "proprietary/system_ext/app/QtiTelephony/QtiTelephony.apk",
-    certificate: "platform",
-    dex_preopt: {
-        enabled: false,
-    },
-    system_ext_specific: true,
-}
-
-android_app_import {
     name: "QtiTelephonyService",
     owner: "xiaomi",
     apk: "proprietary/system_ext/app/QtiTelephonyService/QtiTelephonyService.apk",
@@ -804,13 +793,17 @@ android_app_import {
 }
 
 android_app_import {
-    name: "uceShimService",
+    name: "QtiTelephony",
     owner: "xiaomi",
-    apk: "proprietary/system_ext/app/uceShimService/uceShimService.apk",
+    apk: "proprietary/system_ext/priv-app/QtiTelephony/QtiTelephony.apk",
+    required: [
+        "QtiTelephonyCompat",
+    ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
     },
+    privileged: true,
     system_ext_specific: true,
 }
 
@@ -830,6 +823,9 @@ android_app_import {
     name: "ims",
     owner: "xiaomi",
     apk: "proprietary/system_ext/priv-app/ims/ims.apk",
+    required: [
+        "QtiTelephonyCompat",
+    ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -935,15 +931,6 @@ dex_import {
     owner: "xiaomi",
     jars: [
         "proprietary/system_ext/framework/qcrilhook.jar",
-    ],
-    system_ext_specific: true,
-}
-
-dex_import {
-    name: "qti-telephony-common",
-    owner: "xiaomi",
-    jars: [
-        "proprietary/system_ext/framework/qti-telephony-common.jar",
     ],
     system_ext_specific: true,
 }
